@@ -1,10 +1,10 @@
 # Short Name
 
-Watson Document Classifier
+Watson Text Classifier
 
 # Short Description
 
-Leverage Twilio, Watson Discovery and MLB Fantasy Data to create a TJ Bot that is capable of having a conversation and about your favorite baseball teams.
+Augment classification of text from Watson Natural Language Understanding with IBM Data Science Experience.
 
 # Offering Type
 
@@ -12,15 +12,19 @@ Cognitive
 
 # Introduction
 
-A TJ Bot is a robot that can be used to access Watson services in a fun way. In this journey we use a TJ Bot in conjunction with Watson Services, Twilio, and MLB data to create a "Sports Buddy". 
+The Watson Natural Language Understanding requires multiple test documents for training to obtain good results. 
+In new area domains, there is paucity of time to create multiple test documents for training. In such a scenario,
+the approach suggested in this journey augments the results from Natural Language Understanding with a simple 
+input configuration json that can be prepared by a domain expert. This approach gives accurate results with no
+test documents needed for training.
 
 # Author
 
-By Rich Hagarty
+By Vishal Chahal, Balaji Kadambi
 
 # Code
 
-* https://github.com/IBM/tjbot-sports-buddy/
+* https://github.com/IBM/watson-document-classifier
 
 # Demo
 
@@ -28,54 +32,47 @@ N/A
 
 # Video
 
-* https://www.youtube.com/watch?v=NJ87_rYfH0c
+* https://youtu.be/kp8dcM9AKrA
 
 # Overview
 
-In this developer journey we will build a TJBot that knows baseball. Using Watson Discovery, TJBot will give you insight about your favorite teams, such as their current league standing, their upcoming schedule, and links to a few relevant articles from Watson News. Additionally, we will add Twilio to show a developer how to send SMS text messages to a user.
+In this journey we show you how to use Watson Natural Language Understanding(NLU) service and IBM Data Science Experience to augment the text classification results when there is no historical text data available. A configuration json document prepared by a domain expert is taken as input by IBM Data Science Experience. The configuration json document can be modified to obtain better results and insights into the text content. 
 
 When the reader has completed this journey, they will understand how to:
-
- * Build a TJBot that converses using Watson Conversation
- * Use Watson Text to Speech and Speech to Text services to converse with TJBot
- * Use Watson Tone Analyzer to determine your sentiment about your favorite teams
- * Use Watson Discovery News to find news articles about your favorite teams
- * Query 3rd party data sources to get the latest Major League Baseball (MLB) data
- * Use Twilio to send SMS text messages with team schedules and news article links
+* Create and run a Jupyter notebook in DSX.
+* Use DSX Object Storage to access a data and configuration files.
+* Use IBM Watson Natural Language Understanding API to extract metadata from document in Jupyter notebooks.
+* Extract and format unstructured data using simplified Python functions.
+* Use a configuration file to build configurable and layered classification grammar.
+* Use the combination of grammatical classification and regex patterns from configuration file to classify word token classes.
+* Store the processed output JSON in DSX Object Storage.
 
 # Flow
 
-![](https://github.com/IBM/tjbot-sports-buddy/blob/master/doc/source/images/architecture.png)
+![](https://github.com/IBM/watson-document-classifier/blob/master/doc/source/images/architecture.png)
 
-1. The user speaks to the TJ Bot via the USB microphone.
-2. The TJ Bot invokes the Watson Speech to Text service to translate what the user said.
-3. The TJ Bot invokes the Watson Conversation service to create a dialog between the user and the TJ Bot, here is where we ask the user about their favorite baseball team.
-4. The Watson Conversation service invokes the Watson Discovery service to find news about the user's favorite team.
-5. The Watson Conversation service invokes the Watson Tone Analyzer service to see how the user feels about the team's prospects for the season.
-6. The Watson Conversation service calls out to the MLB data site (FantasyData.com) to find the team's future schedule.
-7. Optionally, if the user agrees, the Watson Conversation service calls out to Twilio to send the user the schedule and news about their favorite team, asking for their phone number in the process.
-8. All responses going back to the user use the Watson Text to Speech service.
-9. The TJ Bot's speaker plays the audio back to the user.
+* The documents that require analysis are stored in Bluemix Object Storage. 
+* The python code retrieves the document content from Object storage and also the configuration json. 
+* The document contents are sent to the Watson NLU and a response is obtained.
+* Python NLTK module is used to parse the document and generate keywords, POS tags and chunks based on tag patterns
+* The configuration json is read and the domain specific keywords and attributes are classified
+* The response from NLU is augmented with the results from python code
+* The final document classification and attribution is stored in Object storage for further consumption and processing
 
 # Included components
 
-* [Watson Conversation](https://www.ibm.com/watson/developercloud/conversation.html): Build, test and deploy a bot or virtual agent across mobile devices, messaging platforms, or even on a physical robot.
-* [Watson Discovery](https://www.ibm.com/watson/developercloud/discovery.html): A cognitive search and content analytics engine for applications to identify patterns, trends, and actionable insights.
-* [Watson Text to Speech](https://www.ibm.com/watson/developercloud/text-to-speech.html): Converts written text into natural sounding audio in a variety of languages and voices.
-* [Watson Speech to Text](https://www.ibm.com/watson/developercloud/speech-to-text.html): A service that converts human voice into written text.
-* [Watson Tone Analyzer](https://www.ibm.com/watson/developercloud/tone-analyzer.html): Uses linguistic analysis to detect communication tones in written text.
+* [IBM Data Science Experience](https://www.ibm.com/bs-en/marketplace/data-science-experience): Analyze data using RStudio, Jupyter, and Python in a configured, collaborative environment that includes IBM value-adds, such as managed Spark.
+* [Bluemix Object Storage](https://console.ng.bluemix.net/catalog/services/object-storage/?cm_sp=dw-bluemix-_-code-_-devcenter): A Bluemix service that provides an unstructured cloud data store to build and deliver cost effective apps and services with high reliability and fast speed to market.
+* [Watson Natural Language Understanding](https://www.ibm.com/watson/developercloud/natural-language-understanding.html): Natural language processing for advanced text analysis.
 
 # Featured technologies
 
-* [Twilio](https://www.twilio.com/): Integrate voice, messaging, and VoIP into your web and mobile apps. 
-* [MLB Fantasy Data](https://fantasydata.com/): A leading provider of real time sports data and content across multiple sports, serving fantasy, media and mobile clients worldwide.
-* [Node.js](https://nodejs.org/en/): An asynchronous event driven JavaScript runtime, designed to build scalable applications.
+* [Python](https://www.python.org/): Python is a programming language that lets you work more quickly and integrate your systems more effectively.
+* [Jupyter Notebooks](http://jupyter.org/): An open-source web application that allows you to create and share documents that contain live code, equations, visualizations and explanatory text.
+* [Data Science](https://developer.ibm.com/code/technologies/data-science/): Systems and scientific methods to analyze structured and unstructured data in order to extract knowledge and insights.
+* [Cognitive](https://developer.ibm.com/watson/): Watson is a cognitive technology that can think like a human.
+* [Analytics](https://developer.ibm.com/code/technologies/analytics/): Analytics delivers the value of data for the enterprise.
 
 # Blog
 
-* https://developer.ibm.com/code/wp-admin/post.php?post=15211&action=edit
-
 # Links
-
-* [Build a Chatbot that Cares: Part 1](https://medium.com/ibm-watson-developer-cloud/build-a-chatbot-that-cares-part-1-d1c273e17a63): Part 1 of this tutorial walks you through the software of a chatbot.
-* [Build a Chatbot that Cares: Part 2](https://medium.com/ibm-watson-developer-cloud/build-a-chatbot-that-cares-part-2-66367cf26e4b): Part 2 of this tutorial walks you through hardware assembly and Raspberry Pi setup.
