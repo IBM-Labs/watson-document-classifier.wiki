@@ -1,3 +1,7 @@
+# Umbrella SI Journey
+
+Engineering Insights: An overall application that uses 'watson-document-classifier', 'watson-document-correlator', and a graph DB to retrieve insights about documents (bug reports, test cases) related to software engineering.
+
 # Short Name
 
 Watson Text Classifier
