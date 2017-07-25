@@ -1,6 +1,6 @@
 # Umbrella SI Journey
 
-Engineering Insights: An overall application that uses 'watson-document-classifier', 'watson-document-correlator', and a graph DB to retrieve insights about documents (bug reports, test cases) related to software engineering.
+Engineering Insights: Leverage IBM Watson and IBM Enterprise Cloud to deliver breakthrough insights with a cognitive approach across the Application Engineering Lifecycle
 
 # Short Name
 
