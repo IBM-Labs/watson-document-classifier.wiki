@@ -16,11 +16,10 @@ Cognitive
 
 # Introduction
 
-The Watson Natural Language Understanding requires multiple test documents for training to obtain good results. 
-In new area domains, there is paucity of time to create multiple test documents for training. In such a scenario,
+Watson Natural Language Understanding requires multiple test documents for training in order to obtain good results. 
+In new subject domains, there is a paucity of time to create multiple test documents for training. In such a scenario,
 the approach suggested in this journey augments the results from Natural Language Understanding with a simple 
-input configuration json that can be prepared by a domain expert. This approach gives accurate results with no
-test documents needed for training.
+input configuration json file which can be prepared by a domain expert. This approach gives accurate results without the need for training test documents.
 
 # Author
 
@@ -44,11 +43,11 @@ In this journey we show you how to use Watson Natural Language Understanding(NLU
 
 When the reader has completed this journey, they will understand how to:
 * Create and run a Jupyter notebook in DSX.
-* Use DSX Object Storage to access a data and configuration files.
-* Use IBM Watson Natural Language Understanding API to extract metadata from document in Jupyter notebooks.
+* Use DSX Object Storage to access data and configuration files.
+* Use IBM Watson Natural Language Understanding API to extract metadata from a document in Jupyter notebooks.
 * Extract and format unstructured data using simplified Python functions.
 * Use a configuration file to build configurable and layered classification grammar.
-* Use the combination of grammatical classification and regex patterns from configuration file to classify word token classes.
+* Use the combination of grammatical classification and regex patterns from a configuration file to classify word token classes.
 * Store the processed output JSON in DSX Object Storage.
 
 # Flow
@@ -58,10 +57,10 @@ When the reader has completed this journey, they will understand how to:
 * The documents that require analysis are stored in Bluemix Object Storage. 
 * The python code retrieves the document content from Object storage and also the configuration json. 
 * The document contents are sent to the Watson NLU and a response is obtained.
-* Python NLTK module is used to parse the document and generate keywords, POS tags and chunks based on tag patterns
-* The configuration json is read and the domain specific keywords and attributes are classified
-* The response from NLU is augmented with the results from python code
-* The final document classification and attribution is stored in Object storage for further consumption and processing
+* Python NLTK module is used to parse the document and generate keywords, POS tags, and chunks, based on tag patterns.
+* The configuration json is read and the domain specific keywords and attributes are classified.
+* The response from NLU is augmented with the results from python code.
+* The final document classification and attribution is stored in Object storage for further consumption and processing.
 
 # Included components
 
