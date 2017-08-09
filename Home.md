@@ -79,5 +79,5 @@ When the reader has completed this journey, they will understand how to:
 # Blog
 
 # Links
-*[NLTK](http://www.nltk.org/): Natural Lanugage Toolkit
-*[Book](http://www.nltk.org/book/): Analyzing text with the Natural Language Toolkit
+* [NLTK](http://www.nltk.org/): Natural Lanugage Toolkit.
+* [Book](http://www.nltk.org/book/): Analyzing text with the Natural Language Toolkit.
