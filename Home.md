@@ -79,5 +79,5 @@ When the reader has completed this journey, they will understand how to:
 # Blog
 
 # Links
-* [NLTK](http://www.nltk.org/): Natural Language Toolkit.
-* [Book on NLTK](http://www.nltk.org/book/): Analyzing text with the Natural Language Toolkit.
+* [NLTK](http://www.nltk.org/): NLTK is a leading platform for building Python programs to work with human language data.
+* [NLTK Book](http://www.nltk.org/book/): Analyzing text with the Natural Language Toolkit.
