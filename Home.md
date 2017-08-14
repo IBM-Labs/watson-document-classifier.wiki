@@ -78,10 +78,11 @@ When the reader has completed this journey, they will understand how to:
 
 # Blog
 Text classification is used to derive insights from unstructured text. The Natural Language Processing (NLP) toolkits that are currently available classify text based on the standard corpus of data that has been used to train the toolkit. In order to classify unstructured text in new domains, the toolkit has to be trained with new data so that the desired text classification is achieved. It is a common problem to find insufficient or no documents in new domains to train the toolkit. 
+
 This journey demonstrates how Watson Natural Language Understanding(NLU) text classification output can be augmented to achieve desired text classification results using domain specific configuration files. The IBM Data Science Experience environment with the Python NLTK toolkit has been used to process the configuration file and augment the response from Watson NLU. 
+
 As part of the journey code, the classification rules based on keyword tagging and regular expression tagging is available in the configuration file.  The configuration file is extensible enabling us  to add more domain specific classification rules with generic processing logic.
-View the entire 
-* [Augmented Classification of text with Watson Natural Language Understanding and IBM Data Science experience] (https://github.com/IBM/watson-document-classifier) Journey, including demos, code, and more!
+View the entire [Augmented Classification of text with Watson Natural Language Understanding and IBM Data Science experience] (https://github.com/IBM/watson-document-classifier) Journey, including demos, code, and more!
 
 # Links
 * [NLTK](http://www.nltk.org/): NLTK is a leading platform for building Python programs to work with human language data.
