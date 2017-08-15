@@ -23,7 +23,7 @@ input configuration json file which can be prepared by a domain expert. This app
 
 # Author
 
-By Vishal Chahal, Balaji Kadambi
+By [Vishal Chahal](https://developer.ibm.com/code/advocates/vishal-chahal/), [Balaji Kadambi](https://developer.ibm.com/code/advocates/balaji-kadambi/)
 
 # Code
 
